@@ -11376,8 +11376,16 @@ If this video helped you, subscribe to our channel and share it with a friend wh
         clearInterval(cloudBotPollTimer);
         cloudBotPollTimer = null;
       }
+      selectedScenes = [];
       importedCloudBotScenes.clear();
       ensuredDiskSaveScenes.clear();
+      const fBox = document.getElementById('folderBox');
+      const fBadge = document.getElementById('folderBadge');
+      if (fBox) fBox.classList.remove('done');
+      if (fBadge) {
+        fBadge.style.display = 'none';
+        fBadge.textContent = '';
+      }
       const fInput = document.getElementById('botCustomFolderNameInput');
       const curFolder = (activeNicheConfig && activeNicheConfig.save_folder_name) || (fInput && fInput.value ? fInput.value.trim() : '') || folderName || 'new video images';
       clearPersistentSavedScenesForFolder(curFolder);
