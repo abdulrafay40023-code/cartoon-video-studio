@@ -2022,7 +2022,7 @@
                 </button>
               </div>
 
-              <div id="viralTopicsListGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:10px; max-height:440px; overflow-y:auto; padding-right:4px;"></div>
+              <div id="viralTopicsListGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:10px; max-height:540px; overflow-y:auto; padding-right:4px;"></div>
             </div>
           </div>
 
@@ -11524,20 +11524,56 @@ If this video helped you, subscribe to our channel and share it with a friend wh
         let raw = (k1 && localStorage.getItem(k1)) || (k2 && localStorage.getItem(k2)) || '';
 
         const isOwnerAbdulRafay = (uEmail === 'abdulrafay40023@gmail.com' || uEmail === 'abdulrafay73203@gmail.com');
-        const defaultOwnerFiveTopics = [
-          { id: 1, title: "POV: You Quit Your 9-to-5 to Trade Full-Time — Everyone Said You'd Be Broke in a Month", hook: "They told me I was throwing my life away, but they didn't see the screen where I made three months of my old salary before noon.", script_type: "wealth_story" },
-          { id: 2, title: "POV: Your Friends Think You're Unemployed — You're Quietly Clearing $10K a Week Trading", hook: "While they're complaining about their Monday morning meetings, I'm closing my laptop by 10 AM with a profit that pays for their entire year.", script_type: "wealth_story" },
-          { id: 3, title: "POV: You Stopped Following \"Guru\" Alerts — You Built a $200k Portfolio Trading Your Own Strategy", hook: "I stopped paying for signals and started trusting my own charts, and that's exactly when the red days finally turned green.", script_type: "wealth_story" },
-          { id: 4, title: "POV: You Look Like You're Struggling in Your 20s — But You've Secretly Saved $450,000 Trading", hook: "They still ask me when I'm going to get a \"real job,\" not realizing I've already secured the financial freedom they're working forty years to achieve.", script_type: "wealth_story" },
-          { id: 5, title: "POV: You Lost Your First $5,000 Trading — Then You Realized Why Everyone Else Fails", hook: "That first big loss felt like the end of the world, but it was actually the expensive tuition I needed to stop gambling and start trading like a business.", script_type: "wealth_story" }
+        const OWNER_VIRAL_PRESET_KEY = 'vs_owner_curated_topics_preset_' + uEmail;
+        const OWNER_VIRAL_PRESET_ID = 'silent_wealth_6_dec8_2026_v1';
+        const defaultOwnerSixTopics = [
+          {
+            id: 1,
+            title: "POV: Your Company Announced Layoffs — You Quietly Asked HR to Put Your Name First",
+            hook: "Everyone in the conference room panicked about their mortgages and car leases, while you calmly volunteered for the six-month severance package because your $1.4 million dividend portfolio had already paid for the rest of your life.",
+            script_type: "wealth_story"
+          },
+          {
+            id: 2,
+            title: "POV: Your Brother Keeps Flexing His Six-Figure Paycheck — Not Knowing You Own the Building He Works In",
+            hook: "At every Sunday family dinner he brags about his corner office and leased luxury SUV while giving you career advice, completely unaware that his company wires commercial rent into your holding account on the first of every month.",
+            script_type: "wealth_story"
+          },
+          {
+            id: 3,
+            title: "POV: Your New Manager Cut Your Pay to Teach You a Lesson — He Didn't Know His Job Was Just Your Side Quest",
+            hook: "He leaned across the desk expecting you to beg for your old salary back to pay your bills, unaware that your quiet investments already generate triple his annual income before you even pour your morning coffee.",
+            script_type: "wealth_story"
+          },
+          {
+            id: 4,
+            title: "POV: HR Cancelled Your Vacation and Handed Your Promotion to a New Hire — So You Retired on the Spot",
+            hook: "They assumed your plain clothes and quiet demeanor meant you were trapped at that desk forever, until you slid your badge across the table ten seconds later with fifteen years of compounded index funds behind your silence.",
+            script_type: "wealth_story"
+          },
+          {
+            id: 5,
+            title: "POV: Your Neighbors Drowned in Debt Trying to Look Rich — While You Quietly Bought Back Your Entire 40s",
+            hook: "Every driveway on your street filled up with $80,000 financed trucks and status upgrades, while you kept your modest home, invested every surplus dollar in silence, and woke up on a Tuesday morning never needing a paycheck again.",
+            script_type: "wealth_story"
+          },
+          {
+            id: 6,
+            title: "POV: Your Friends Financed an $80,000 Lifestyle to Look Successful — You Quietly Retired 20 Years Before Them",
+            hook: "For twelve years they laughed when you skipped luxury upgrades and drove a paid-off car, until the market turned and they realized you were the only person in the room who actually owned every single hour of his day.",
+            script_type: "wealth_story"
+          }
         ];
 
-        // ONLY restore the 5 Trading + @MoneyLifePOV topics for Abdul Rafay's own account — NEVER for Jennifer or any other user!
+        // One-time curated upgrade for Abdul Rafay's own account: replace old topics with the 6 new Silent Wealth POV viral outlier topics!
+        const needsOwnerPresetUpgrade = isOwnerAbdulRafay && localStorage.getItem(OWNER_VIRAL_PRESET_KEY) !== OWNER_VIRAL_PRESET_ID;
+
         let parsedExisting = null;
-        if (raw) {
+        if (raw && !needsOwnerPresetUpgrade) {
           try { parsedExisting = JSON.parse(raw); } catch (e) { parsedExisting = null; }
         }
         const hasValidSavedTopics = Boolean(
+          !needsOwnerPresetUpgrade &&
           parsedExisting &&
           (!parsedExisting.ownerEmail || String(parsedExisting.ownerEmail).trim().toLowerCase() === uEmail) &&
           Array.isArray(parsedExisting.discoveredViralTopicsList) &&
@@ -11548,20 +11584,23 @@ If this video helped you, subscribe to our channel and share it with a friend wh
           const seededState = {
             ownerEmail: uEmail,
             deviceToken: typeof getDeviceToken === 'function' ? getDeviceToken() : '',
-            keywords: 'trading',
-            youtubeRef: 'https://www.youtube.com/@MoneyLifePOV',
+            keywords: '',
+            youtubeRef: 'https://www.youtube.com/@QuietCapitalUSA',
             durationMins: '12',
-            discoveredViralTopicsList: defaultOwnerFiveTopics,
+            discoveredViralTopicsList: defaultOwnerSixTopics,
             selectedViralTopicQueue: [],
             completedViralQueuePositions: [],
             nextPendingQueuePos: 0,
             waitingForNextVideoPermission: false,
-            lastYoutubeResearchBanner: '📺 <b>5 Best High-CTR YouTube Viral Topics Ready!</b> Jis topic ke liye video banani hai koi <b>1 Topic</b> select karein:',
-            topicsWrapVisible: true
+            lastYoutubeResearchBanner: '🔥 <b>6 Best High-CTR YouTube Viral Topics Ready for Silent Wealth POV!</b> Old topics hata kar <b>6 Outlier Topics</b> set kar diye hain — <b>1 by 1</b> select kar ke video banayein:',
+            topicsWrapVisible: true,
+            savedAt: Date.now()
           };
           raw = JSON.stringify(seededState);
           if (k1) localStorage.setItem(k1, raw);
           if (k2) localStorage.setItem(k2, raw);
+          try { localStorage.setItem(OWNER_VIRAL_PRESET_KEY, OWNER_VIRAL_PRESET_ID); } catch (e) {}
+          try { scheduleCloudDashboardSync(1200); } catch (e) {}
         } else if (!isOwnerAbdulRafay && !hasValidSavedTopics) {
           return;
         }
@@ -11574,16 +11613,16 @@ If this video helped you, subscribe to our channel and share it with a friend wh
           return;
         }
         if (isOwnerAbdulRafay && (!Array.isArray(st.discoveredViralTopicsList) || st.discoveredViralTopicsList.length === 0)) {
-          st.discoveredViralTopicsList = defaultOwnerFiveTopics;
+          st.discoveredViralTopicsList = defaultOwnerSixTopics;
           st.topicsWrapVisible = true;
-          if (!st.keywords) st.keywords = 'trading';
-          if (!st.youtubeRef) st.youtubeRef = 'https://www.youtube.com/@MoneyLifePOV';
+          if (typeof st.keywords !== 'string') st.keywords = '';
+          if (!st.youtubeRef) st.youtubeRef = 'https://www.youtube.com/@QuietCapitalUSA';
           if (!st.durationMins) st.durationMins = '12';
           if (!st.lastYoutubeResearchBanner) {
-            st.lastYoutubeResearchBanner = '📺 <b>5 Best High-CTR YouTube Viral Topics Ready!</b> Jis topic ke liye video banani hai koi <b>1 Topic</b> select karein:';
+            st.lastYoutubeResearchBanner = '🔥 <b>6 Best High-CTR YouTube Viral Topics Ready for Silent Wealth POV!</b> Jis topic ke liye video banani hai koi <b>1 Topic</b> select karein:';
           }
         } else if (typeof st.lastYoutubeResearchBanner === 'string' && /Video #2/i.test(st.lastYoutubeResearchBanner)) {
-          st.lastYoutubeResearchBanner = '📺 <b>5 Best High-CTR YouTube Viral Topics Ready!</b> Jis topic ke liye video banani hai koi <b>1 Topic</b> select karein:';
+          st.lastYoutubeResearchBanner = '📺 <b>High-CTR YouTube Viral Topics Ready!</b> Jis topic ke liye video banani hai koi <b>1 Topic</b> select karein:';
         }
 
         const kwInput = document.getElementById('viralKeywordsInput');
@@ -11595,7 +11634,7 @@ If this video helped you, subscribe to our channel and share it with a friend wh
         if (refInput && typeof st.youtubeRef === 'string') refInput.value = st.youtubeRef;
         if (durSel && st.durationMins) durSel.value = String(st.durationMins);
 
-        window.discoveredViralTopicsList = Array.isArray(st.discoveredViralTopicsList) ? st.discoveredViralTopicsList.slice(0, 5) : [];
+        window.discoveredViralTopicsList = Array.isArray(st.discoveredViralTopicsList) ? st.discoveredViralTopicsList.slice(0, 10) : [];
         // Enforce strict 1-topic maximum selection!
         window.selectedViralTopicQueue = Array.isArray(st.selectedViralTopicQueue)
           ? st.selectedViralTopicQueue.filter(i => i >= 0 && i < window.discoveredViralTopicsList.length).slice(0, 1)
@@ -11772,14 +11811,20 @@ If this video helped you, subscribe to our channel and share it with a friend wh
       if (!grid) return;
       grid.innerHTML = '';
 
+      const visibleTopics = (window.discoveredViralTopicsList || []).slice(0, 10);
+      const hdrLbl = document.getElementById('viralTopicsHeaderLabel');
+      if (hdrLbl && visibleTopics.length > 0) {
+        hdrLbl.textContent = `🎯 ${visibleTopics.length} Best YouTube Viral Topics Ready — Jis Topic Ke Liye Video Banani Hai Sirf Woh 1 Topic Select Karein!`;
+      }
+
       if (window.lastYoutubeResearchBanner) {
         const infoDiv = document.createElement('div');
-        infoDiv.style.cssText = 'background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); border-radius:9px; padding:8px 12px; font-size:11.5px; color:#a7f3d0; font-weight:700;';
+        infoDiv.style.cssText = 'grid-column: 1 / -1; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); border-radius:9px; padding:8px 12px; font-size:11.5px; color:#a7f3d0; font-weight:700;';
         infoDiv.innerHTML = window.lastYoutubeResearchBanner;
         grid.appendChild(infoDiv);
       }
 
-      window.discoveredViralTopicsList.slice(0, 5).forEach((tObj, idx) => {
+      visibleTopics.forEach((tObj, idx) => {
         const isSelected = Array.isArray(window.selectedViralTopicQueue) && window.selectedViralTopicQueue[0] === idx;
         const isDone = window.isViralTopicTitleCompleted(tObj && tObj.title);
 
